@@ -1,0 +1,199 @@
+/*
+ * Tokens da AJR Compact Gym.
+ * Espelho 1:1 do frontmatter de DESIGN.md: qualquer mudança começa lá.
+ * `static` garante que todas as variáveis sejam emitidas, usadas ou não.
+ */
+@theme static {
+  /* Cores: paleta default do Tailwind anulada, só a paleta da marca existe. */
+  --color-*: initial;
+  --color-carbon: #080809;
+  --color-graphite: #111214;
+  --color-graphite-raised: #191b1c;
+  --color-bone: #f4f2ec;
+  --color-silver: #9a9d9b;
+  --color-hairline: rgba(244, 242, 236, 0.12);
+  --color-hairline-strong: rgba(244, 242, 236, 0.24);
+  --color-carbon-veil: rgba(8, 8, 9, 0.45);
+
+  /* Famílias */
+  --font-*: initial;
+  --font-display: "Oswald Variable", Oswald, "Arial Narrow", sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, monospace;
+
+  /* Escala tipográfica (papéis de DESIGN.md) */
+  --text-*: initial;
+  --text-display-xl: clamp(3rem, 5.6vw + 1rem, 7.25rem);
+  --text-display-xl--line-height: 1.1;
+  --text-display-xl--letter-spacing: -0.005em;
+  --text-display-xl--font-weight: 700;
+
+  --text-display-lg: clamp(2.5rem, 4.5vw + 1rem, 5.5rem);
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: 0em;
+  --text-display-lg--font-weight: 600;
+
+  --text-display-md: clamp(1.75rem, 2vw + 1rem, 2.75rem);
+  --text-display-md--line-height: 1.15;
+  --text-display-md--letter-spacing: 0.005em;
+  --text-display-md--font-weight: 600;
+
+  --text-display-sm: clamp(1.25rem, 0.9vw + 1rem, 1.75rem);
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: 0.01em;
+  --text-display-sm--font-weight: 600;
+
+  --text-numeral: clamp(10rem, 22vw, 22rem);
+  --text-numeral--line-height: 0.85;
+  --text-numeral--letter-spacing: -0.02em;
+  --text-numeral--font-weight: 700;
+
+  --text-monument: 12.2vw;
+  --text-monument--line-height: 0.85;
+  --text-monument--letter-spacing: -0.01em;
+  --text-monument--font-weight: 700;
+
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-body-lg--letter-spacing: 0em;
+  --text-body-lg--font-weight: 400;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.65;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+
+  --text-label: 0.875rem;
+  --text-label--line-height: 1;
+  --text-label--letter-spacing: 0.04em;
+  --text-label--font-weight: 600;
+
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.18em;
+  --text-eyebrow--font-weight: 400;
+
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.5;
+  --text-mono--letter-spacing: 0.02em;
+  --text-mono--font-weight: 400;
+
+  /* Raios */
+  --radius-*: initial;
+  --radius-frame: 8px;
+
+  /* Espaçamento nomeado (a escala numérica padrão de 4px continua disponível) */
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  --space-4xl: 96px;
+  --space-5xl: 128px;
+
+  /* Layout */
+  --container-site: 1280px;
+  --gutter: clamp(20px, 5vw, 128px);
+  --section-y: clamp(96px, 12vw, 192px);
+
+  /* Micro-interações (hover/focus) */
+  --ease-quiet: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/*
+ * Papéis tipográficos completos (família + tamanho + peso + entrelinha + tracking).
+ * Use `type-*` nos componentes, nunca combinações soltas.
+ */
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: var(--text-display-xl);
+  font-weight: var(--text-display-xl--font-weight);
+  line-height: var(--text-display-xl--line-height);
+  letter-spacing: var(--text-display-xl--letter-spacing);
+  text-transform: uppercase;
+  /* Respiro para Ã Ç É Ê: nunca cortar acentos em caixa alta. */
+  padding-block-start: 0.06em;
+}
+@utility type-display-lg {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: var(--text-display-lg--font-weight);
+  line-height: var(--text-display-lg--line-height);
+  letter-spacing: var(--text-display-lg--letter-spacing);
+  text-transform: uppercase;
+  padding-block-start: 0.06em;
+}
+@utility type-display-md {
+  font-family: var(--font-display);
+  font-size: var(--text-display-md);
+  font-weight: var(--text-display-md--font-weight);
+  line-height: var(--text-display-md--line-height);
+  letter-spacing: var(--text-display-md--letter-spacing);
+  text-transform: uppercase;
+  padding-block-start: 0.06em;
+}
+@utility type-display-sm {
+  font-family: var(--font-display);
+  font-size: var(--text-display-sm);
+  font-weight: var(--text-display-sm--font-weight);
+  line-height: var(--text-display-sm--line-height);
+  letter-spacing: var(--text-display-sm--letter-spacing);
+  text-transform: uppercase;
+  padding-block-start: 0.06em;
+}
+@utility type-numeral {
+  font-family: var(--font-display);
+  font-size: var(--text-numeral);
+  font-weight: var(--text-numeral--font-weight);
+  line-height: var(--text-numeral--line-height);
+  letter-spacing: var(--text-numeral--letter-spacing);
+  font-variant-numeric: tabular-nums;
+}
+@utility type-monument {
+  font-family: var(--font-display);
+  font-size: var(--text-monument);
+  font-weight: var(--text-monument--font-weight);
+  line-height: var(--text-monument--line-height);
+  letter-spacing: var(--text-monument--letter-spacing);
+  text-transform: uppercase;
+}
+@utility type-body-lg {
+  font-family: var(--font-sans);
+  font-size: var(--text-body-lg);
+  font-weight: var(--text-body-lg--font-weight);
+  line-height: var(--text-body-lg--line-height);
+  letter-spacing: var(--text-body-lg--letter-spacing);
+}
+@utility type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: var(--text-body--font-weight);
+  line-height: var(--text-body--line-height);
+  letter-spacing: var(--text-body--letter-spacing);
+}
+@utility type-label {
+  font-family: var(--font-sans);
+  font-size: var(--text-label);
+  font-weight: var(--text-label--font-weight);
+  line-height: var(--text-label--line-height);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+@utility type-eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  font-weight: var(--text-eyebrow--font-weight);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  text-transform: uppercase;
+}
+@utility type-mono {
+  font-family: var(--font-mono);
+  font-size: var(--text-mono);
+  font-weight: var(--text-mono--font-weight);
+  line-height: var(--text-mono--line-height);
+  letter-spacing: var(--text-mono--letter-spacing);
+}

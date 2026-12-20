@@ -1,0 +1,129 @@
+@layer base {
+  :root {
+    --header-h: 72px;
+    color-scheme: dark;
+  }
+
+  @media (width >= 64rem) {
+    :root {
+      --header-h: 88px;
+    }
+  }
+
+  html {
+    background-color: var(--color-carbon);
+    color: var(--color-bone);
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+    scroll-padding-top: var(--header-h);
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-bone);
+    color: var(--color-carbon);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bone);
+    outline-offset: 3px;
+  }
+
+  button,
+  a {
+    touch-action: manipulation;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  dialog::backdrop {
+    background-color: color-mix(in srgb, var(--color-carbon) 92%, transparent);
+  }
+}
+
+@layer components {
+  /*
+   * Vinhetas do Hero: só nas bordas, sempre de carbon para transparente.
+   * O centro da foto nunca recebe cobertura.
+   */
+  .vignette-left {
+    background: linear-gradient(
+      90deg,
+      var(--color-carbon) 0%,
+      color-mix(in srgb, var(--color-carbon) 85%, transparent) 18%,
+      color-mix(in srgb, var(--color-carbon) 0%, transparent) 55%
+    );
+  }
+  .vignette-top {
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--color-carbon) 70%, transparent) 0%,
+      color-mix(in srgb, var(--color-carbon) 0%, transparent) 22%
+    );
+  }
+  .vignette-bottom {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--color-carbon) 90%, transparent) 0%,
+      color-mix(in srgb, var(--color-carbon) 0%, transparent) 30%
+    );
+  }
+  .vignette-mobile {
+    background:
+      linear-gradient(
+        0deg,
+        var(--color-carbon) 0%,
+        color-mix(in srgb, var(--color-carbon) 88%, transparent) 38%,
+        color-mix(in srgb, var(--color-carbon) 35%, transparent) 62%,
+        color-mix(in srgb, var(--color-carbon) 0%, transparent) 78%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-carbon) 70%, transparent) 0%,
+        color-mix(in srgb, var(--color-carbon) 0%, transparent) 18%
+      );
+  }
+
+  /* Logo via máscara: o SVG usa currentColor, então a cor vem de `color`. */
+  .logo-mask {
+    display: inline-block;
+    aspect-ratio: 1364 / 1523;
+    background-color: currentColor;
+    -webkit-mask-image: var(--logo-src);
+    mask-image: var(--logo-src);
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: left center;
+    mask-position: left center;
+  }
+}
