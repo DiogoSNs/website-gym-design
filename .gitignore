@@ -1,0 +1,45 @@
+# Dependencies & build output
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Environment variables
+.env
+.env.*
+!.env.example
+*.local
+
+# Agent skills & local AI tooling
+.claude/
+.agent/
+.agents/
+
+# Internal client briefing & raw heavy media (local reference only)
+briefing/
+
+# Temporary directories
+_tmp_*/
+tmp/
+
+# Editor & OS files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
